@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encargar — lelu</title>
+  <meta name="description" content="Encargá un Lelu por mensaje privado. Nombre para la tapa, animal y una nota.">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" href="img/profile-pic.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=Nunito+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <header class="cabeza">
+    <div class="envoltorio cabeza-inner">
+      <a class="marca" href="index.html">
+        <img src="img/profile-pic.jpg" width="150" height="150" alt="">
+        <span>lelu</span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="index.html">Inicio</a>
+        <a href="libros.html">Libros</a>
+        <a href="como-se-hacen.html">Cómo se hacen</a>
+        <a href="encargar.html" aria-current="page">Encargar</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <div class="envoltorio">
+      <article class="carta">
+        <h1>Encargar</h1>
+        <p>Hoy el pedido se hace por mensaje privado a <a href="https://www.instagram.com/lelu.libros/" target="_blank" rel="noopener noreferrer">@lelu.libros</a>. Dejá el nombre para la tapa, el animal y una nota corta. El botón abre el mensaje de Instagram y muestra acá lo que elegiste, para copiarlo.</p>
+        <p class="sena">Todavía no hay precio publicado. La seña por Mercado Pago se agrega cuando esté el link.</p>
+        <noscript>
+          <p>Si el formulario no arma el texto, escribime igual por <a href="https://ig.me/m/lelu.libros">mensaje directo</a> con el nombre, el animal y una nota.</p>
+        </noscript>
+        <form id="pedido" action="https://ig.me/m/lelu.libros" method="get" target="_blank">
+          <div class="campo">
+            <label for="nombre">Nombre para la tapa</label>
+            <input id="nombre" name="nombre" type="text" required maxlength="40" autocomplete="off" spellcheck="false">
+          </div>
+          <fieldset class="campo">
+            <legend>Animal</legend>
+            <div class="opciones">
+              <label><input type="radio" name="animal" value="perro" required> Perro</label>
+              <label><input type="radio" name="animal" value="conejo"> Conejo</label>
+              <label><input type="radio" name="animal" value="otro"> Otro</label>
+            </div>
+          </fieldset>
+          <div class="campo" id="otro-campo" hidden>
+            <label for="otro">Cuál</label>
+            <input id="otro" name="otro" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="campo">
+            <label for="nota">Una nota corta, si querés</label>
+            <textarea id="nota" name="nota" rows="3" maxlength="400"></textarea>
+          </div>
+          <button class="principal" type="submit">Escribir por Instagram</button>
+        </form>
+        <div class="resumen" id="resumen" hidden>
+          <h2 tabindex="-1">Lo que elegiste</h2>
+          <p id="texto" class="texto-pedido"></p>
+          <button class="secundario" type="button" id="copiar">Copiar</button>
+          <p>Pegalo en el chat. Si el chat no se abrió, <a href="https://ig.me/m/lelu.libros" target="_blank" rel="noopener noreferrer">entrá al mensaje de @lelu.libros</a>.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="pie">
+    <div class="envoltorio">
+      <p class="pie-marca">lelu</p>
+      <p>Libros sensoriales hechos a mano en Paso de los Libres.</p>
+      <p><a href="https://www.instagram.com/lelu.libros/" target="_blank" rel="noopener noreferrer">@lelu.libros</a></p>
+      <p>Asociado a <a href="https://www.instagram.com/mariaceciliatuoti/" target="_blank" rel="noopener noreferrer">@mariaceciliatuoti</a>.</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var form = document.getElementById("pedido");
+      var otroCampo = document.getElementById("otro-campo");
+      var otro = document.getElementById("otro");
+      var resumen = document.getElementById("resumen");
+      var texto = document.getElementById("texto");
+      var copiar = document.getElementById("copiar");
+      var nombre = document.getElementById("nombre");
+      var nota = document.getElementById("nota");
+
+      function animalElegido() {
+        var marcado = form.querySelector('input[name="animal"]:checked');
+        return marcado ? marcado.value : "";
+      }
+
+      function syncOtro() {
+        var esOtro = animalElegido() === "otro";
+        otroCampo.hidden = !esOtro;
+        otro.required = esOtro;
+        if (!esOtro) {
+          otro.value = "";
+          otro.setCustomValidity("");
+        }
+      }
+
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="animal"]'), function (radio) {
+        radio.addEventListener("change", syncOtro);
+      });
+
+      nombre.addEventListener("invalid", function () {
+        if (!nombre.value.trim()) {
+          nombre.setCustomValidity("Escribí el nombre para la tapa.");
+        }
+      });
+      nombre.addEventListener("input", function () {
+        nombre.setCustomValidity("");
+      });
+      otro.addEventListener("invalid", function () {
+        if (!otro.value.trim()) {
+          otro.setCustomValidity("Contame qué animal es.");
+        }
+      });
+      otro.addEventListener("input", function () {
+        otro.setCustomValidity("");
+      });
+
+      function seleccionar(nodo) {
+        var rango = document.createRange();
+        rango.selectNodeContents(nodo);
+        var seleccion = window.getSelection();
+        seleccion.removeAllRanges();
+        seleccion.addRange(rango);
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!nombre.value.trim()) {
+          nombre.setCustomValidity("Escribí el nombre para la tapa.");
+          nombre.reportValidity();
+          return;
+        }
+        var cual = animalElegido();
+        if (cual === "otro" && !otro.value.trim()) {
+          otro.setCustomValidity("Contame qué animal es.");
+          otro.reportValidity();
+          return;
+        }
+        if (cual === "otro") {
+          cual = "otro, " + otro.value.trim();
+        }
+        var lineaNota = nota.value.trim();
+        texto.textContent = [
+          "Hola, quiero encargar un Lelu.",
+          "Nombre en la tapa: " + nombre.value.trim(),
+          "Animal: " + cual,
+          "Nota: " + (lineaNota || "—")
+        ].join("\n");
+        resumen.hidden = false;
+        copiar.textContent = "Copiar";
+        resumen.querySelector("h2").focus();
+        var ventana = window.open("https://ig.me/m/lelu.libros", "_blank");
+        if (ventana) {
+          ventana.opener = null;
+        }
+      });
+
+      copiar.addEventListener("click", function () {
+        var valor = texto.textContent;
+        function listo() {
+          copiar.textContent = "Copiado";
+        }
+        function fallo() {
+          seleccionar(texto);
+          copiar.textContent = "Quedó seleccionado para copiar";
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(valor).then(listo).catch(fallo);
+        } else {
+          fallo();
+        }
+      });
+    }());
+  </script>
+</body>
+</html>

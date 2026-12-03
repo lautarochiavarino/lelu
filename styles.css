@@ -1,0 +1,519 @@
+:root {
+  --cream: #f4efe6;
+  --paper: #fbf8f3;
+  --chocolate: #3e2a22;
+  --ink-soft: #6d5144;
+  --accent: #c4622d;
+  --pink: #f3d2cc;
+  --aqua: #c5e4dc;
+  --sky: #d7e7f3;
+  --line: rgba(62, 42, 34, 0.14);
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, "Liberation Serif", serif;
+  --sans: "Nunito Sans", "Avenir Next", "Segoe UI", "Liberation Sans", sans-serif;
+  --medida: 38rem;
+  --ancho: 68rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--cream);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--chocolate);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--chocolate);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+.tagline,
+.marca span,
+.pie-marca,
+figcaption,
+.epigrafe,
+.cierre {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-weight: 500;
+}
+
+h1,
+h2 {
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.7rem, 7vw, 4.4rem);
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+}
+
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  transform: translateY(-160%);
+  background: var(--chocolate);
+  color: var(--cream);
+  padding: 0.55rem 0.85rem;
+  z-index: 2;
+  text-decoration: none;
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+.envoltorio {
+  width: min(var(--ancho), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.cabeza-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 2rem;
+  padding-top: 1.35rem;
+  padding-bottom: 1.15rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.marca img,
+.hero-logo {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.marca img {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.marca span {
+  font-size: 1.9rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+}
+
+.nav a {
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.4rem 0;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.38em;
+}
+
+.hero {
+  text-align: center;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-top: clamp(3.2rem, 9vw, 6.5rem);
+}
+
+.hero-logo {
+  width: 8.25rem;
+  height: 8.25rem;
+  margin: 0 auto 1.6rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(4.6rem, 15vw, 7.4rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+.tagline {
+  margin: 0.85rem 0 0;
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.frase {
+  max-width: 24rem;
+  margin: 1.7rem auto 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+.enlace {
+  display: inline-block;
+  margin-top: 2.1rem;
+  color: var(--chocolate);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 0.12rem;
+  line-height: 1.3;
+}
+
+.enlace:hover {
+  border-bottom-color: var(--chocolate);
+}
+
+.retratos {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 2.75rem;
+  margin-top: clamp(4.2rem, 10vw, 7rem);
+}
+
+.retratos figure {
+  width: min(100%, 18.5rem);
+  margin: 0;
+}
+
+.epigrafe,
+.cierre {
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.epigrafe {
+  text-align: center;
+  max-width: 34rem;
+  margin: clamp(3rem, 7vw, 4.5rem) auto 0;
+}
+
+.epigrafe a,
+.cierre a,
+.carta a,
+.pie a,
+.resumen a {
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+.intro {
+  max-width: var(--medida);
+  padding-top: clamp(2.6rem, 7vw, 5.2rem);
+}
+
+.intro p {
+  font-size: 1.2rem;
+}
+
+.capitulo {
+  margin-top: clamp(4.4rem, 10vw, 7.2rem);
+}
+
+.capitulo > p,
+.lado p {
+  max-width: 36rem;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 0.7rem;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+}
+
+.ancha {
+  max-width: 44rem;
+  margin-top: 0.4rem;
+}
+
+.tres,
+.par {
+  display: grid;
+  gap: 1.35rem 1.15rem;
+  margin-top: 1.35rem;
+}
+
+.lado {
+  display: grid;
+  gap: 1.6rem;
+  align-items: center;
+}
+
+.lado figure {
+  width: min(100%, 18.5rem);
+}
+
+.cierre {
+  margin-top: clamp(4.4rem, 10vw, 7rem);
+  max-width: 32rem;
+}
+
+.carta {
+  max-width: var(--medida);
+  padding-top: clamp(2.6rem, 7vw, 5.2rem);
+}
+
+.carta figure {
+  margin-top: 2.2rem;
+}
+
+.sena {
+  margin: 1.6rem 0 0;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-soft);
+  max-width: 34rem;
+}
+
+form {
+  margin-top: 2.2rem;
+}
+
+.campo {
+  margin-top: 1.85rem;
+}
+
+.campo label,
+.campo legend {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 0.45rem;
+  padding: 0;
+}
+
+fieldset.campo {
+  border: 0;
+  padding: 0;
+  margin-left: 0;
+  margin-right: 0;
+  min-inline-size: 0;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1.0625rem;
+  color: var(--chocolate);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(62, 42, 34, 0.35);
+  border-radius: 0;
+  padding: 0.55rem 0;
+}
+
+textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  border-bottom-color: var(--accent);
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+}
+
+.opciones label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+input[type="radio"] {
+  accent-color: var(--accent);
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  color: var(--cream);
+  background: var(--chocolate);
+  border: 0;
+  min-height: 2.85rem;
+  padding: 0.7rem 1.25rem;
+  margin-top: 2.1rem;
+}
+
+button:hover {
+  background: #2c1d17;
+}
+
+button.secundario {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.45rem 0;
+  min-height: 2.75rem;
+  color: var(--chocolate);
+  background: transparent;
+  border-bottom: 1px solid var(--accent);
+}
+
+button.secundario:hover {
+  background: transparent;
+  border-bottom-color: var(--chocolate);
+}
+
+.resumen {
+  margin-top: 2.8rem;
+  background: var(--sky);
+  padding: clamp(1.25rem, 4vw, 1.8rem);
+}
+
+.resumen h2 {
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  margin-bottom: 0.75rem;
+}
+
+.texto-pedido {
+  white-space: pre-wrap;
+  background: var(--paper);
+  margin: 0.4rem 0 1rem;
+  padding: 1.15rem 1.2rem;
+  line-height: 1.55;
+}
+
+.pie {
+  margin-top: clamp(4.8rem, 12vw, 8rem);
+  padding: 1.8rem 0 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.pie p {
+  margin: 0.25rem 0;
+}
+
+.pie-marca {
+  margin-bottom: 0.55rem !important;
+  color: var(--chocolate);
+  font-size: 1.7rem;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 760px) {
+  .tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .par {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1.75rem 1.5rem;
+  }
+
+  .lado {
+    grid-template-columns: minmax(0, 1fr) 18.5rem;
+    gap: 3.5rem;
+  }
+
+  .lado figure {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 960px) {
+  .retratos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: stretch;
+    gap: 1.75rem;
+  }
+
+  .retratos figure {
+    width: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .cabeza-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
